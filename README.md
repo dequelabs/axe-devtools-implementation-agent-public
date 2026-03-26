@@ -6,7 +6,7 @@
 
 The implementation agent is an MCP server that can be installed on a developers workstation and will help with the implementation of Deque's Axe DevTools for Web products using the IDE's AI chat agent.
 
-As of version 0.2.0 the agent supports the implementation of:
+As of version 0.3.0 the agent supports the implementation of:
 
 - Axe CLI
 - Linter Pre-commit Hook
@@ -19,6 +19,7 @@ As of version 0.2.0 the agent supports the implementation of:
     - Playwright-test
   - Python
     - Robot (API only)
+- Axe MCP Server
 
 The MCP server itself is a single self contained executable that does not have any external dependencies like network access or docker.
 
@@ -88,26 +89,32 @@ Once configured, use these commands in your IDE's AI chat:
 #### **Complete Workflow (Recommended):**
 ```
 #adt-start           → Step 1: Initial setup & Git branch management
-#adt-discovery       → Step 2: Scan frameworks & create config files  
+#adt-discovery       → Step 2: Scan frameworks & detect environment
 #adt-solution        → Step 3: Get personalized recommendations
-#adt-watcher         → Step 4a: Implement axe-watcher (results → Developer Hub)
-#adt-api             → Step 4b: Implement axe DevTools API (local scan results)
-#adt-reporter        → Step 4c: Add HTML/CSV/XML report generation (after API only)
-#adt-setup-precommit → Step 5: Complete pre-commit hook integration (web frameworks)
+#adt-agora-access    → Step 4: Set up Agora registry access (required for @axe-devtools packages)
+#adt-watcher         → Step 5a: Implement axe-watcher (results → Developer Hub)
+#adt-api             → Step 5b: Implement axe DevTools API (local scan results)
+#adt-reporter        → Step 5c: Add HTML/CSV/XML report generation (after API only)
+#adt-setup-precommit → Step 6: Complete pre-commit hook integration (web frameworks)
+#adt-axe-mcp         → Step 7: Add AI-powered accessibility analysis and remediation in your IDE
 ```
 
 #### **Individual Commands:**
 - **`#adt-hello`** - Test the MCP server connection
 - **`#adt-start`** - **Step 1**: Initial setup & Git branch management
-- **`#adt-discovery`** - **Step 2**: Scan current project for testing frameworks, verify package access (npm/Maven/pip), and create config files
-- **`#adt-solution`** - **Step 3**: Get personalized accessibility integration recommendations
-- **`#adt-watcher`** - **Step 4a**: Implement axe-watcher with framework-specific instructions (Cypress, Playwright, Java Selenium). Results go directly to axe Developer Hub — no local reporter needed
-- **`#adt-api`** - **Step 4b**: Implement axe DevTools API with framework-specific instructions (Playwright, Cypress, Java Selenium, Python Robot Framework). Produces local scan results
-- **`#adt-reporter`** - **Step 4c**: Add HTML/CSV/XML report generation (only after `#adt-api` implementation — not used with `#adt-watcher`)
+- **`#adt-discovery`** - **Step 2**: Scan current project for testing frameworks, verify package access (npm/Maven/pip), and detect environment
+- **`#adt-agora-access`** - **Step 3**: Set up access to Deque's Agora artifact repository (NPM/Yarn, Maven, pip). Provides an interactive CLI command or web interface instructions — credentials never pass through chat
+- **`#adt-solution`** - **Step 4**: Get personalized accessibility integration recommendations
+- **`#adt-watcher`** - **Step 5a**: Implement axe-watcher with framework-specific instructions (Cypress, Playwright, Java Selenium). Results go directly to axe Developer Hub — no local reporter needed
+- **`#adt-api`** - **Step 5b**: Implement axe DevTools API with framework-specific instructions (Playwright, Cypress, Java Selenium, Python Robot Framework). Produces local scan results
+- **`#adt-reporter`** - **Step 5c**: Add HTML/CSV/XML report generation (only after `#adt-api` implementation — not used with `#adt-watcher`)
 - **`#adt-cli`** - Standalone page/workflow accessibility testing without framework changes
-- **`#adt-setup-precommit`** - **Step 5**: Complete pre-commit integration workflow for web frameworks
+- **`#adt-setup-precommit`** - **Step 6**: Complete pre-commit integration workflow for web frameworks
+- **`#adt-axe-mcp`** - Set up axe MCP Server for AI-powered accessibility analysis in your IDE (requires Docker or Podman)
 - **`#adt-set-python-venv`** - Set or change the Python virtual environment path, validate it, and test pip access to Deque packages
+
+> **Note:** Choose either `#adt-watcher` OR `#adt-api` for a given test suite — do not implement both on the same test files.
 
 ## Video Demo
 
-▶️ [Watch the Demo on YouTube](https://www.youtube.com/watch?v=PkagCwknrfA)
+▶️ [Watch the Demo on YouTube (v 0.2.0)](https://www.youtube.com/watch?v=PkagCwknrfA)
