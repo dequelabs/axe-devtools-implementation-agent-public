@@ -4,30 +4,40 @@
 
 **Note:** This is the public facing repository with release binaries only.
 
-The implementation agent is an MCP server that can be installed on a developers workstation and will help with the implementation of Deque's Axe DevTools for Web products using the IDE's AI chat agent.
+The implementation agent is an MCP server that can be installed on a developer's workstation and will help with the implementation of Deque's Axe DevTools for Web products using the IDE's AI chat agent.
 
-As of version 0.3.0 the agent supports the implementation of:
+As of version 0.5.0 the agent supports the implementation of:
 
-- Axe CLI
-- Linter Pre-commit Hook
-- API and Axe-Watcher
-  - Java
-    - Selenium
-  - Node
-    - Cypress
-    - Playwright
-    - Playwright-test
-  - Python
-    - Robot (API only)
-- Axe MCP Server
+- **axe-watcher** (results → axe Developer Hub)
+  - Java Selenium
+  - Cypress
+  - Playwright (library)
+  - Playwright Test
+  - Puppeteer (coming soon)
+  - WebdriverIO (coming soon)
+- **axe DevTools API** (local scan results + reporter)
+  - Playwright
+  - Cypress
+  - Java Selenium
+  - Python Robot Framework
+- **axe DevTools CLI** — standalone page/workflow testing
+- **Linter Pre-commit Hook** — block commits with accessibility defects
+- **axe MCP Server** — AI-powered accessibility analysis in your IDE
+- **Multi-language support** — all responses can be displayed in your preferred language
 
-The MCP server itself is a single self contained executable that does not have any external dependencies like network access or docker.
+The agent also automatically detects:
+- Testing frameworks in your project (JavaScript, Python, Java, and more)
+- CDP-enabled browsers (Chrome for Testing or Chromium) needed for axe-watcher
+- Package access to Deque's Agora artifact repository (npm, Maven, pip)
+- Existing axe DevTools integrations already in your project
+
+The MCP server itself is a single self-contained executable that does not have any external dependencies like network access or Docker.
 
 ## Installation Instructions
 
-1. Download the release for you operating system from the Releases section.
+1. Download the release for your operating system from the Releases section.
 2. Once downloaded, place the executable someplace that would be accessible to your IDE.
-3. Add MCP configuration to the IDE.
+3. Add MCP configuration to the IDE (see below).
 
 ### macOS and Linux Instructions
 
@@ -76,20 +86,21 @@ Place `mcp.json` in the `.cursor` directory in the root of your project or root 
 }
 ```
 
-### Using in IDE AI Chat
+## Using in IDE AI Chat
 
 Before starting, confirm you are in the project you wish to implement Axe DevTools in.
 
-⚠️ It is recommended to run the Implementation Agent on a non-production branch. The `adt-start` command will check the branch before continuing with the implementation.
+⚠️ It is recommended to run the Implementation Agent on a non-production branch. The `#adt-start` command will check the branch before continuing with the implementation.
 
-🤖 Make sure your IDE's AI chat is in Agent mode.
+🤖 Make sure your IDE's AI chat is in **Agent mode**.
 
 Once configured, use these commands in your IDE's AI chat:
 
-#### **Complete Workflow (Recommended):**
+### Complete Workflow (Recommended)
+
 ```
-#adt-start           → Step 1: Initial setup & Git branch management
-#adt-discovery       → Step 2: Scan frameworks & detect environment
+#adt-start           → Step 1: Welcome, language selection & Git branch management
+#adt-discovery       → Step 2: Scan frameworks, detect browser & environment
 #adt-solution        → Step 3: Get personalized recommendations
 #adt-agora-access    → Step 4: Set up Agora registry access (required for @axe-devtools packages)
 #adt-watcher         → Step 5a: Implement axe-watcher (results → Developer Hub)
@@ -99,21 +110,41 @@ Once configured, use these commands in your IDE's AI chat:
 #adt-axe-mcp         → Step 7: Add AI-powered accessibility analysis and remediation in your IDE
 ```
 
-#### **Individual Commands:**
-- **`#adt-hello`** - Test the MCP server connection
-- **`#adt-start`** - **Step 1**: Initial setup & Git branch management
-- **`#adt-discovery`** - **Step 2**: Scan current project for testing frameworks, verify package access (npm/Maven/pip), and detect environment
-- **`#adt-agora-access`** - **Step 3**: Set up access to Deque's Agora artifact repository (NPM/Yarn, Maven, pip). Provides an interactive CLI command or web interface instructions — credentials never pass through chat
-- **`#adt-solution`** - **Step 4**: Get personalized accessibility integration recommendations
-- **`#adt-watcher`** - **Step 5a**: Implement axe-watcher with framework-specific instructions (Cypress, Playwright, Java Selenium). Results go directly to axe Developer Hub — no local reporter needed
-- **`#adt-api`** - **Step 5b**: Implement axe DevTools API with framework-specific instructions (Playwright, Cypress, Java Selenium, Python Robot Framework). Produces local scan results
-- **`#adt-reporter`** - **Step 5c**: Add HTML/CSV/XML report generation (only after `#adt-api` implementation — not used with `#adt-watcher`)
-- **`#adt-cli`** - Standalone page/workflow accessibility testing without framework changes
-- **`#adt-setup-precommit`** - **Step 6**: Complete pre-commit integration workflow for web frameworks
-- **`#adt-axe-mcp`** - Set up axe MCP Server for AI-powered accessibility analysis in your IDE (requires Docker or Podman)
-- **`#adt-set-python-venv`** - Set or change the Python virtual environment path, validate it, and test pip access to Deque packages
+### Individual Commands
+
+| Command | Description |
+|---------|-------------|
+| `#adt-hello` | Test the MCP server connection |
+| `#adt-start` | Welcome intro, choose your preferred language, and Git branch management |
+| `#adt-discovery` | Scan your project for testing frameworks, detect CDP browser (Chrome for Testing / Chromium), verify package access, and detect environment |
+| `#adt-agora-access` | Set up access to Deque's Agora artifact repository (NPM/Yarn, Maven, pip) — credentials never pass through chat |
+| `#adt-solution` | Get personalized accessibility integration recommendations based on your project |
+| `#adt-watcher` | Implement axe-watcher with framework-specific instructions — results go to axe Developer Hub |
+| `#adt-api` | Implement axe DevTools API with framework-specific instructions — produces local scan results |
+| `#adt-reporter` | Add HTML/CSV/XML report generation (only after `#adt-api` — not used with `#adt-watcher`) |
+| `#adt-cli` | Standalone page/workflow accessibility testing without framework changes |
+| `#adt-setup-precommit` | Set up pre-commit hook integration for web frameworks |
+| `#adt-axe-mcp` | Set up axe MCP Server for AI-powered accessibility analysis (requires Docker or Podman) |
+| `#adt-set-python-venv` | Set or change the Python virtual environment path and test pip access |
+| `#adt-implementations` | Show available implementation options based on your project's discovery data, with install status |
+| `#adt-set-language` | Change the language for all responses (e.g., `#adt-set-language language: "es"` for Spanish) |
 
 > **Note:** Choose either `#adt-watcher` OR `#adt-api` for a given test suite — do not implement both on the same test files.
+
+### Language Support
+
+The `#adt-start` command will ask you to choose your preferred language before proceeding. You can also change the language at any time by running `#adt-set-language` with a locale code or language name (e.g., `es`, `French`, `日本語`).
+
+### Browser Requirements for axe-watcher
+
+axe-watcher requires a CDP-enabled browser — either **Chrome for Testing** or **Chromium**. The `#adt-discovery` command will check if one is already available in your environment. During watcher setup (`#adt-watcher`), the agent will offer you the choice to:
+
+1. **Install Chrome for Testing** (recommended) — `npx @puppeteer/browsers install chrome@stable`
+2. **Install Chromium** — `npx playwright install chromium`
+3. **Use an already-installed browser** — provide the path
+4. **Install it yourself** — download manually and supply the path
+
+> **Java Selenium note:** Selenium 4.x CDP only supports up to ~v122, so you must use Chrome for Testing v122 or Chromium ~v122 (not the latest).
 
 ## Video Demo
 
