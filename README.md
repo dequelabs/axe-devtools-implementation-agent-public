@@ -13,21 +13,24 @@ As of version 0.5.0 the agent supports the implementation of:
   - Cypress
   - Playwright (library)
   - Playwright Test
-  - Puppeteer (coming soon)
+  - Puppeteer
   - WebdriverIO (coming soon)
 - **axe DevTools API** (local scan results + reporter)
   - Playwright
   - Cypress
+  - Puppeteer
   - Java Selenium
   - Python Robot Framework
 - **axe DevTools CLI** — standalone page/workflow testing
 - **Linter Pre-commit Hook** — block commits with accessibility defects
+- **axe-linter.yml** (`#adt-linter-yml`) — map custom components, set `exclude` paths, and configure `global-libraries` for DevTools Linter (starter file written only if none exists)
 - **axe MCP Server** — AI-powered accessibility analysis in your IDE
 - **Multi-language support** — all responses can be displayed in your preferred language
 
 The agent also automatically detects:
 - Testing frameworks in your project (JavaScript, Python, Java, and more)
 - CDP-enabled browsers (Chrome for Testing or Chromium) needed for axe-watcher
+- Docker and Podman (when present, for axe MCP Server setup guidance)
 - Package access to Deque's Agora artifact repository (npm, Maven, pip)
 - Existing axe DevTools integrations already in your project
 
@@ -106,7 +109,8 @@ Once configured, use these commands in your IDE's AI chat:
 #adt-watcher         → Step 5a: Implement axe-watcher (results → Developer Hub)
 #adt-api             → Step 5b: Implement axe DevTools API (local scan results)
 #adt-reporter        → Step 5c: Add HTML/CSV/XML report generation (after API only)
-#adt-setup-precommit → Step 6: Complete pre-commit hook integration (web frameworks)
+#adt-setup-precommit → Step 6a: Complete pre-commit hook integration (web frameworks)
+#adt-linter-yml      → Step 6b: Customize axe-linter.yml for your project's components
 #adt-axe-mcp         → Step 7: Add AI-powered accessibility analysis and remediation in your IDE
 ```
 
@@ -124,6 +128,7 @@ Once configured, use these commands in your IDE's AI chat:
 | `#adt-reporter` | Add HTML/CSV/XML report generation (only after `#adt-api` — not used with `#adt-watcher`) |
 | `#adt-cli` | Standalone page/workflow accessibility testing without framework changes |
 | `#adt-setup-precommit` | Set up pre-commit hook integration for web frameworks |
+| `#adt-linter-yml` | Generate or customize axe-linter.yml with component mappings, exclusions, and library configs |
 | `#adt-axe-mcp` | Set up axe MCP Server for AI-powered accessibility analysis (requires Docker or Podman) |
 | `#adt-set-python-venv` | Set or change the Python virtual environment path and test pip access |
 | `#adt-implementations` | Show available implementation options based on your project's discovery data, with install status |
