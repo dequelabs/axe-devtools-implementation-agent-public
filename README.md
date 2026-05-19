@@ -36,7 +36,23 @@ The agent also automatically detects:
 
 The MCP server itself is a single self-contained executable that does not have any external dependencies like network access or Docker.
 
-## Installation Instructions
+## Quick Setup
+
+**macOS / Linux**
+```bash
+curl -fsSL https://raw.githubusercontent.com/dequelabs/axe-devtools-implementation-agent-public/main/setup.sh | bash
+```
+
+**Windows** (PowerShell)
+```powershell
+irm https://raw.githubusercontent.com/dequelabs/axe-devtools-implementation-agent-public/main/setup.ps1 | iex
+```
+
+The script downloads the binary, detects your IDE (VS Code or Cursor), and writes the MCP config automatically.
+
+---
+
+## Manual Installation Instructions
 
 1. Download the release for your operating system from the Releases section.
 2. Once downloaded, place the executable someplace that would be accessible to your IDE.
