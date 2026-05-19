@@ -34,12 +34,24 @@ if (-not (Test-Path $InstallDir)) {
     New-Item -ItemType Directory -Path $InstallDir | Out-Null
 }
 
-$DownloadUrl = "https://github.com/$Repo/releases/latest/download/axe-imp-agent-win.exe"
+$GhCmd = Get-Command "gh" -ErrorAction SilentlyContinue
 
-try {
-    Invoke-WebRequest -Uri $DownloadUrl -OutFile $Binary -UseBasicParsing
-} catch {
-    Write-Fail "Download failed: $_"
+if ($GhCmd) {
+    gh release download --repo $Repo --pattern "axe-imp-agent-win.exe" --output $Binary --clobber
+    if ($LASTEXITCODE -ne 0) { Write-Fail "gh release download failed." }
+} else {
+    Write-Host ""
+    Write-Host "  GitHub CLI (gh) is required to download the binary." -ForegroundColor Red
+    Write-Host ""
+    Write-Host "  Install it from https://cli.github.com/ then re-run this script,"
+    Write-Host "  or download the binary manually from:"
+    Write-Host "  https://github.com/$Repo/releases/latest" -ForegroundColor Cyan
+    Write-Host ""
+    Write-Host "  Once downloaded, place the binary at: $Binary"
+    Write-Host "  Then re-run this script — it will skip the download and continue setup."
+    Write-Host ""
+    if (-not (Test-Path $Binary)) { exit 1 }
+    Write-Dim "Binary found at $Binary — continuing with setup..."
 }
 
 Write-Ok "Binary installed to $Binary"

@@ -39,14 +39,24 @@ step "Downloading latest binary for $OS..."
 
 mkdir -p "$INSTALL_DIR"
 
-DOWNLOAD_URL="https://github.com/$REPO/releases/latest/download/$ASSET"
-
-if command -v curl &>/dev/null; then
-  curl -fsSL "$DOWNLOAD_URL" -o "$BINARY"
-elif command -v wget &>/dev/null; then
-  wget -q "$DOWNLOAD_URL" -O "$BINARY"
+if command -v gh &>/dev/null; then
+  gh release download --repo "$REPO" --pattern "$ASSET" --output "$BINARY" --clobber
 else
-  err "curl or wget is required to download the binary."
+  echo ""
+  echo "  $(red "GitHub CLI (gh) is required to download the binary.")"
+  echo ""
+  echo "  Install it from $(cyan "https://cli.github.com/") then re-run this script,"
+  echo "  or download the binary manually from:"
+  echo "  $(cyan "https://github.com/$REPO/releases/latest")"
+  echo ""
+  echo "  Once downloaded, place the binary at: $(bold "$BINARY")"
+  echo "  Then re-run this script — it will skip the download and continue setup."
+  echo ""
+  # If the binary already exists (manual download), continue anyway
+  if [ ! -f "$BINARY" ]; then
+    exit 1
+  fi
+  echo "  $(dim "Binary found at $BINARY — continuing with setup...")"
 fi
 
 chmod +x "$BINARY"
