@@ -75,8 +75,18 @@ step "Detecting IDE..."
 HAS_VSCODE=false
 HAS_CURSOR=false
 
-command -v code   &>/dev/null && HAS_VSCODE=true
-command -v cursor &>/dev/null && HAS_CURSOR=true
+# Check PATH first, then fall back to common macOS install locations
+if command -v code &>/dev/null; then
+  HAS_VSCODE=true
+elif [ -d "/Applications/Visual Studio Code.app" ] || [ -d "$HOME/Applications/Visual Studio Code.app" ]; then
+  HAS_VSCODE=true
+fi
+
+if command -v cursor &>/dev/null; then
+  HAS_CURSOR=true
+elif [ -d "/Applications/Cursor.app" ] || [ -d "$HOME/Applications/Cursor.app" ]; then
+  HAS_CURSOR=true
+fi
 
 if $HAS_VSCODE && $HAS_CURSOR; then
   echo ""
