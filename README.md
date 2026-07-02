@@ -6,7 +6,7 @@
 
 The implementation agent is an MCP server that can be installed on a developer's workstation and will help with the implementation of Deque's Axe DevTools for Web products using the IDE's AI chat agent.
 
-As of version 0.5.0 the agent supports the implementation of:
+As of version 0.7.0 the agent supports the implementation of:
 
 - **axe-watcher** (results → axe Developer Hub)
   - Java Selenium
@@ -19,6 +19,7 @@ As of version 0.5.0 the agent supports the implementation of:
   - Playwright
   - Cypress
   - Puppeteer
+  - Jest (unit/component tests via `@axe-devtools/browser`)
   - Java Selenium
   - Python Robot Framework
 - **axe DevTools CLI** — standalone page/workflow testing
@@ -88,6 +89,67 @@ Place `mcp.json` in the `.cursor` directory in the root of your project or root 
     }
 }
 ```
+
+### Claude (Claude Code / Claude Desktop)
+
+Claude uses the `mcpServers` format. For **Claude Code**, place the config in `.mcp.json` at the root of your project. For **Claude Desktop**, add the `mcpServers` block to `claude_desktop_config.json`.
+
+```json
+{
+    "mcpServers": {
+        "axe-imp-agent": {
+            "command": "/path/to/axe-imp-agent-executable",
+            "args": ["mcp"]
+        }
+    }
+}
+```
+
+### Gemini CLI
+
+Add the `mcpServers` block to `.gemini/settings.json` (project root) or `~/.gemini/settings.json` (global).
+
+```json
+{
+    "mcpServers": {
+        "axe-imp-agent": {
+            "command": "/path/to/axe-imp-agent-executable",
+            "args": ["mcp"]
+        }
+    }
+}
+```
+
+### ChatGPT Codex CLI
+
+Codex uses TOML. Merge this block into `~/.codex/config.toml`.
+
+```toml
+[mcp_servers.axe-imp-agent]
+command = "/path/to/axe-imp-agent-executable"
+args = ["mcp"]
+```
+
+Or register it via the CLI: `codex mcp add axe-imp-agent -- /path/to/axe-imp-agent-executable mcp`
+
+### opencode
+
+opencode uses an `mcp` block where `command` is an array. Add this to `opencode.json` (project root) or `~/.config/opencode/opencode.json`.
+
+```json
+{
+    "$schema": "https://opencode.ai/config.json",
+    "mcp": {
+        "axe-imp-agent": {
+            "type": "local",
+            "command": ["/path/to/axe-imp-agent-executable", "mcp"],
+            "enabled": true
+        }
+    }
+}
+```
+
+> Config formats for third-party agents can change between releases — if a template stops working, check that agent's current MCP docs.
 
 ## Using in IDE AI Chat
 
